@@ -233,10 +233,14 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
               ONE COLUMN AT EVERY WIDTH. It used to split into text | CTA from
               lg, which put the button beside the title on a desktop and three
               blocks below it on a phone; the owner asked for the button in the
-              same place on both. The buttons stretch on a phone and take their
-              own width from sm, so a 94rem card never grows a 94rem button. */}
+              same place on both. The buttons stretch on a phone; from sm the
+              COLUMN shrinks to its widest button (w-fit) and they stretch to
+              that, so the pair is one width at every size — a 94rem card never
+              grows a 94rem button, and Claim is never a stub beside a wide
+              Read-the-review. `sm:items-start` sized each to its own label,
+              which is what made them ragged. */}
           <header className="mt-5 flex flex-col gap-6 rounded-[22px] border-[1.5px] border-line bg-paper p-5 sm:p-6">
-            <div className="flex flex-col items-stretch gap-3 sm:items-start">
+            <div className="flex flex-col items-stretch gap-3 sm:w-fit">
               {/* An EXPIRED offer keeps its page — the URL stays valid and the
                   terms stay readable — but it is never presented as claimable:
                   the CTA becomes a plain statement, so a visitor who followed an
