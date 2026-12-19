@@ -211,17 +211,24 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
   const barLine = offer.bonuses?.trim() || offer.title
 
   /**
-   * A claim button says WHAT IT GIVES, not what it is.
+   * A claim button says WHAT IT GIVES, and no more: "Claim 100 Free Spins"
+   * (owner's call, 2026-12-19).
    *
-   * "Claim my 100 Free Spins" is the label the owner's mockup asks for, and it
+   * It
    * can only come from `bonuses`, which is a sentence an editor wrote and not
    * a field with a shape. So: its first clause, and only while that is short
    * enough to stay on one line inside a button. Anything longer falls back to
    * this site's own standing claim label.
    */
-  const bonusHeadline = (offer.bonuses ?? '').split(/[.·|]/)[0].trim()
-  const claimLabel = bonusHeadline !== '' && bonusHeadline.length <= 32
-    ? `Claim my ${bonusHeadline}`
+  const bonusHeadline = (offer.bonuses ?? '')
+    .split(/[.·|]/)[0]
+    // Everything from here on is a CONDITION, not the prize — "for
+    // Registration", "on your first deposit" — and it is what pushed the
+    // button onto two lines.
+    .split(/\s+(?:for|on|upon|after|when|with)\s+/i)[0]
+    .trim()
+  const claimLabel = bonusHeadline !== '' && bonusHeadline.length <= 28
+    ? `Claim ${bonusHeadline}`
     : COPY.specialOffers.claim
 
   /**
