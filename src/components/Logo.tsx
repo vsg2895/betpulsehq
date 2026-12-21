@@ -13,10 +13,23 @@ import Link from 'next/link'
  * reads as a tile, and the wordmark turns white. One component, so the
  * header's mark and the footer's can never drift apart.
  */
+/*
+ * The line under the wordmark, overridable from the admin.
+ *
+ * A DEFAULT rather than a required prop: Logo is rendered twice in the layout
+ * (header and footer) and the two must never drift, and a site whose admin has
+ * set nothing — or whose copy endpoint was unreachable — has to go on showing
+ * this exact string. `tagline={undefined}` therefore lands here, which is what
+ * the layout passes when the field is unset.
+ */
+const DEFAULT_TAGLINE = 'Casino rankings & bonuses'
+
 export default function Logo({
   className = '',
   onDark = false,
+  tagline = DEFAULT_TAGLINE,
 }: {
+  tagline?: string
   className?: string
   onDark?: boolean
 }) {
@@ -40,7 +53,7 @@ export default function Logo({
           BetPulse<span className={onDark ? 'text-brand-soft' : 'text-brand'}>HQ</span>
         </span>
         <span className={`mt-[5px] font-mono text-[11px] font-bold uppercase tracking-[0.06em] ${onDark ? 'text-night-muted' : 'text-muted'}`}>
-          Casino rankings &amp; bonuses
+          {tagline}
         </span>
         {/* The link's name is its visible text plus this — no aria-label that
             could disagree with what is on screen. */}
