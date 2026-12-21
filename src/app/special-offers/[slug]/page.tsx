@@ -256,7 +256,7 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
    * in this network — the account is opened through our link, the casino
    * verifies the address, the bonus lands after that.
    */
-  const steps: Array<{ title: string; body: string }> = [
+  const defaultSteps: Array<{ title: string; body: string }> = [
     {
       title: `Open ${offer.casino?.name ?? 'the casino'}`,
       body: 'Use the button above, so the offer is tied to the account you create.',
@@ -275,6 +275,24 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
           body: 'The bonus appears in your account once the casino has approved the claim.',
         },
   ]
+
+  /**
+   * The wording an admin may have rewritten for this site.
+   *
+   * `claim_guide` comes from /special-offers/{slug} ALREADY RESOLVED: this
+   * site's overrides where the admin set any, the shipped default everywhere
+   * else, {casino} and {code} substituted, and the third step already chosen
+   * by whether this offer carries a bonus code. The page renders it as given
+   * and decides nothing.
+   *
+   * `defaultSteps` above is the FALLBACK, not dead code. An API that cannot be
+   * reached, or one deployed before this field existed, leaves `claim_guide`
+   * undefined — and then the section keeps the sentences it has always shown
+   * instead of vanishing or rendering empty cards. Keep the two in step.
+   */
+  const claimGuide = offer.claim_guide
+  const claimHeading = claimGuide?.heading?.trim() || 'Claim it in 3 steps'
+  const steps = claimGuide?.steps?.length ? claimGuide.steps : defaultSteps
 
   /**
    * Whether the Key terms section has anything to put in it.
@@ -421,7 +439,7 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
           {showClaim && (
             <section className="mt-14" aria-labelledby="how-to-claim">
               <h2 id="how-to-claim" className="mb-5 font-display text-[26px] font-bold leading-tight text-ink sm:text-[clamp(26px,3vw,36px)]">
-                Claim it in 3 steps
+                {claimHeading}
               </h2>
               <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3" role="list">
                 {steps.map((step, i) => (
