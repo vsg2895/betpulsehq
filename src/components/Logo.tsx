@@ -52,7 +52,7 @@ export default function Logo({
         <span className={`font-display text-[19px] font-bold tracking-[-0.02em] sm:text-[20px] ${onDark ? 'text-white' : 'text-ink'}`}>
           BetPulse<span className={onDark ? 'text-brand-soft' : 'text-brand'}>HQ</span>
         </span>
-        <span className={`mt-[5px] font-mono text-[11px] font-bold uppercase tracking-[0.06em] ${onDark ? 'text-night-muted' : 'text-muted'}`}>
+        <span aria-hidden className={`mt-[5px] font-mono text-[11px] font-bold uppercase tracking-[0.06em] ${onDark ? 'text-night-muted' : 'text-muted'}`}>
           {tagline}
         </span>
         {/* The link's name is its visible text plus this — no aria-label that
