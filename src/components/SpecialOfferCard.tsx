@@ -112,7 +112,12 @@ export default function SpecialOfferCard({ offer, logo: logoOverride }: { offer:
  * `heading` is the title's level: `h4` under a group card's `h3` (the home
  * page), `h3` where the rows sit straight under a section's `h2`.
  */
-export function OfferRow({ offer, logo: logoOverride, heading: Heading = 'h4' }: { offer: SpecialOffer; logo?: string | null; heading?: 'h3' | 'h4' }) {
+/**
+ * `cta` renames the row's call to action for ONE caller — the offer page's
+ * "More offers" list, which passes the admin's `more_card_cta`. Everywhere
+ * else the row keeps its own word, because that key belongs to that section.
+ */
+export function OfferRow({ offer, logo: logoOverride, heading: Heading = 'h4', cta }: { offer: SpecialOffer; logo?: string | null; heading?: 'h3' | 'h4'; cta?: string }) {
   const logo = logoOverride ?? resolveImageUrl(offer.casino?.image_path ?? offer.image_path)
   // EVERY bonus type carries a Claim. It used to be the Special Offers type
   // alone, which meant a Free Spins or Cashback bonus with a perfectly good
@@ -143,11 +148,11 @@ export function OfferRow({ offer, logo: logoOverride, heading: Heading = 'h4' }:
       <div className="relative z-10 col-span-2 flex items-center justify-end gap-3 sm:col-span-1">
         {claimable ? (
           offer.affiliate_url ? (
-            <a href={offer.affiliate_url} target="_blank" rel="nofollow sponsored noopener" data-offer-id={offer.id} className="btn-or min-h-11 px-4 text-sm">Claim</a>
+            <a href={offer.affiliate_url} target="_blank" rel="nofollow sponsored noopener" data-offer-id={offer.id} className="btn-or min-h-11 px-4 text-sm">{cta ?? 'Claim'}</a>
           ) : (
             // No affiliate URL of its own: the offer's page is the only place
             // that can lead to the operator. An internal link, so no sponsored rel.
-            <Link href={`/special-offers/${offer.slug}`} className="btn-or min-h-11 px-4 text-sm">Claim</Link>
+            <Link href={`/special-offers/${offer.slug}`} className="btn-or min-h-11 px-4 text-sm">{cta ?? 'Claim'}</Link>
           )
         ) : (
           <span aria-hidden className="text-[13px] font-bold text-brand-dark">Details →</span>
